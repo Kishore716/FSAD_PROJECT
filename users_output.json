@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "fullName": "kishore",
+    "email": "kishore@gmail.com",
+    "role": "student",
+    "verification_status": "PENDING"
+  }
+]

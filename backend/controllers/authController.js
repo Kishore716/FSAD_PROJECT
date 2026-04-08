@@ -14,6 +14,11 @@ export const register = async (req, res) => {
             return res.status(400).json({ message: 'Missing required fields.' });
         }
 
+        // Security check: Block public registration of admin accounts
+        if (role === 'admin') {
+            return res.status(403).json({ message: 'Public registration for admin accounts is not allowed.' });
+        }
+
         // Check if user already exists
         db.get('SELECT email FROM users WHERE email = ?', [email], async (err, row) => {
             if (err) return res.status(500).json({ message: 'Database error', error: err.message });
